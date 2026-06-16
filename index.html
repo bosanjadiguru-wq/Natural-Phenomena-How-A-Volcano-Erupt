@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>How Does a Volcano Erupt? — English Grade XI | SMA Negeri 4 Sendawar</title>
+<style>
+  :root{
+    --bg:#fbf7f2; --surface:#ffffff; --ink:#1f1a17; --muted:#6b6258;
+    --line:#ece3d8; --line2:#e2d6c7;
+    --lava:#e0552a; --magma:#bf3722; --ember:#f59e1f; --gold:#bb8a23;
+    --teal:#1f6f6a; --teal-bg:#e7f1f0;
+    --green:#2f8f6c; --green-bg:#e9f6f0; --red:#c0392b; --red-bg:#fbecea;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+    --radius:16px; --shadow:0 1px 2px rgba(31,26,23,.04),0 8px 24px -16px rgba(31,26,23,.25);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.62; -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+    font-size:16.5px;
+  }
+  .wrap{ max-width:780px; margin:0 auto; padding:0 16px 64px; }
+
+  /* ---------- HEADER ---------- */
+  header.hero{
+    background:linear-gradient(135deg,var(--magma),var(--lava) 55%,var(--ember));
+    color:#fff; position:relative; overflow:hidden;
+  }
+  header.hero::after{ /* subtle texture line */
+    content:""; position:absolute; inset:auto 0 0 0; height:5px;
+    background:linear-gradient(90deg,#7a1f12,transparent 40%,rgba(255,255,255,.4),transparent 60%,#7a1f12);
+    opacity:.6;
+  }
+  .hero-in{ max-width:780px; margin:0 auto; padding:28px 16px 30px; }
+  .kicker{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:#ffe6cf; display:inline-flex; align-items:center; gap:9px; margin-bottom:12px;
+    background:rgba(0,0,0,.16); padding:6px 11px; border-radius:999px;
+  }
+  .kicker .spark{width:7px;height:7px;border-radius:50%;background:#ffd9a3;box-shadow:0 0 8px #ffd9a3}
+  h1{ font-size:clamp(27px,7vw,42px); line-height:1.05; margin:0 0 6px; font-weight:800; letter-spacing:-.015em; }
+  .hero p.sub{ margin:0 0 16px; font-size:15px; color:#fff3e9; font-weight:500; }
+  .hero-meta{ display:flex; flex-wrap:wrap; gap:8px; }
+  .hero-meta span{
+    font-size:12.5px; font-weight:600; background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.28); padding:6px 11px; border-radius:10px; backdrop-filter:blur(2px);
+  }
+  .hero-meta b{font-weight:700}
+
+  /* ---------- STICKY NAV ---------- */
+  nav.jump{
+    position:sticky; top:0; z-index:20; background:rgba(251,247,242,.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line); 
+  }
+  .jump-in{ max-width:780px; margin:0 auto; display:flex; gap:7px; overflow-x:auto; padding:10px 16px; -ms-overflow-style:none; scrollbar-width:none; }
+  .jump-in::-webkit-scrollbar{display:none}
+  .jump a{
+    flex:none; text-decoration:none; font-size:12.5px; font-weight:600; color:var(--muted);
+    background:var(--surface); border:1px solid var(--line2); padding:7px 12px; border-radius:999px;
+    white-space:nowrap; transition:.15s;
+  }
+  .jump a:hover{color:var(--magma); border-color:var(--lava)}
+
+  /* ---------- SECTION CARDS ---------- */
+  section{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 20px 22px; margin-top:18px; box-shadow:var(--shadow); scroll-margin-top:64px;
+  }
+  .eyebrow{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+  .eyebrow .no{
+    font-family:var(--mono); font-weight:700; font-size:12px; color:#fff;
+    background:var(--ink); border-radius:7px; padding:3px 8px; letter-spacing:.04em;
+  }
+  .eyebrow .lab{ font-family:var(--mono); font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--lava); font-weight:700; }
+  h2{ font-size:21px; line-height:1.2; margin:4px 0 12px; font-weight:800; letter-spacing:-.01em; }
+  p{margin:0 0 12px}
+  .hint{color:var(--muted); font-size:14px}
+
+  /* ---------- AR ---------- */
+  .ar-frame{
+    position:relative; width:100%; aspect-ratio:16/9; background:#14100e;
+    border-radius:12px; overflow:hidden; border:1px solid var(--line2);
+  }
+  .ar-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .ar-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn{
+    appearance:none; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--sans); font-weight:600; font-size:13.5px; padding:10px 14px; border-radius:11px;
+    border:1px solid var(--line2); background:var(--surface); color:var(--ink); transition:.15s; min-height:44px;
+  }
+  .btn:hover{border-color:var(--lava); color:var(--magma)}
+  .btn.primary{ background:linear-gradient(135deg,var(--lava),var(--magma)); color:#fff; border-color:transparent; }
+  .btn.primary:hover{filter:brightness(1.05); color:#fff}
+  .btn svg{width:16px;height:16px}
+
+  /* ---------- LISTS ---------- */
+  ul.obj{ list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+  ul.obj li{ display:flex; gap:12px; align-items:flex-start; }
+  ul.obj .tick{
+    flex:none; width:26px; height:26px; border-radius:8px; display:grid; place-items:center; color:#fff;
+    background:linear-gradient(150deg,var(--teal),#155c57); font-weight:700; font-size:14px;
+  }
+  ul.obj li p{margin:0; padding-top:2px; font-size:15.5px}
+  ul.obj b{color:var(--teal)}
+
+  .warmup{ background:var(--teal-bg); border:1px solid #cfe6e3; border-radius:12px; padding:14px 16px; }
+  .warmup .eyebrow .lab{color:var(--teal)}
+  ol.qs{ margin:6px 0 0; padding-left:20px; display:grid; gap:8px; }
+  ol.qs li{font-size:15px; font-weight:500}
+
+  /* ---------- READING ---------- */
+  .struct{ border-left:4px solid var(--lava); background:#fffaf6; border-radius:0 12px 12px 0; padding:12px 16px; margin:0 0 14px; }
+  .struct:last-child{margin-bottom:0}
+  .struct .tag{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--magma); font-weight:700; display:inline-block; margin-bottom:5px;
+  }
+  .struct p{ margin:0; font-size:16px; line-height:1.7; }
+  .struct p .kw{ color:var(--magma); font-weight:600; }
+  .meta-read{ display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; font-size:12.5px; color:var(--muted); }
+  .meta-read span{display:inline-flex;align-items:center;gap:6px}
+  .meta-read b{color:var(--ink)}
+
+  /* ---------- VOCAB ---------- */
+  .vocab{ width:100%; border-collapse:collapse; font-size:14.5px; }
+  .vocab th,.vocab td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .vocab thead th{ font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); background:#faf4ee; }
+  .vocab tbody td:first-child{ font-weight:700; color:var(--ink); white-space:nowrap; }
+  .vocab .id{ color:var(--teal); font-style:italic; }
+  .vocab tr:last-child td{border-bottom:0}
+  .vocab-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px}
+
+  /* ---------- LANGUAGE FOCUS ---------- */
+  .focus{ background:#231a15; color:#f3e9dd; border-radius:12px; padding:16px 18px; }
+  .focus .eyebrow .lab{color:var(--ember)} .focus .eyebrow .no{background:var(--ember); color:#231a15}
+  .focus h2{color:#fff}
+  .focus ul{ list-style:none; padding:0; margin:0; display:grid; gap:11px; }
+  .focus li{ font-size:15px; line-height:1.55; padding-left:18px; position:relative; }
+  .focus li::before{ content:""; position:absolute; left:0; top:9px; width:8px; height:8px; border-radius:50%;
+    background:var(--ember); box-shadow:0 0 8px var(--ember); }
+  .focus .cn{ font-weight:700; color:var(--ember); }
+  .focus .ex{ color:#d8cabb; } .focus .ex i{ color:#fff; font-style:italic; }
+
+  /* ---------- EVALUATION ---------- */
+  .scorebar{
+    position:sticky; top:54px; z-index:5; display:flex; align-items:center; gap:12px;
+    background:#fff; border:1px solid var(--line2); border-radius:12px; padding:10px 14px; margin-bottom:16px;
+  }
+  .scorebar .lbl{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .scorebar .num{font-weight:800; font-size:18px; color:var(--magma); margin-left:auto}
+  .scorebar .num small{color:var(--muted); font-weight:600; font-size:12px}
+  .track{flex:1; height:8px; background:#eee2d4; border-radius:5px; overflow:hidden; max-width:160px}
+  .track .fill{height:100%; width:0; border-radius:5px; background:linear-gradient(90deg,var(--magma),var(--lava),var(--ember)); transition:width .45s ease}
+
+  .q{ border:1px solid var(--line); border-radius:12px; padding:14px 15px; margin-bottom:13px; }
+  .q .qh{ display:flex; gap:9px; margin-bottom:11px; }
+  .q .tagq{ flex:none; font-family:var(--mono); font-weight:700; font-size:11px; color:#fff; background:var(--ink); border-radius:6px; padding:3px 7px; height:fit-content }
+  .q .tagq.sa{ background:var(--teal) }
+  .q .stem{ font-weight:600; font-size:15.5px; line-height:1.45 }
+  .opts{ display:grid; gap:8px }
+  .opt{
+    display:flex; gap:10px; align-items:center; width:100%; text-align:left; cursor:pointer; min-height:44px;
+    border:1px solid var(--line2); background:#fdfaf6; border-radius:10px; padding:10px 12px;
+    font-family:var(--sans); font-size:14.5px; color:var(--ink); transition:.13s;
+  }
+  .opt:hover:not(:disabled){border-color:var(--lava); background:#fff}
+  .opt:focus-visible{outline:2px solid var(--lava); outline-offset:2px}
+  .opt .ltr{ flex:none; width:24px; height:24px; border-radius:6px; display:grid; place-items:center;
+    font-family:var(--mono); font-weight:700; font-size:12px; background:#eee2d4; color:#7a6f63; transition:.13s }
+  .opt[disabled]{cursor:default}
+  .opt.correct{ border-color:var(--green); background:var(--green-bg); color:#1e6b50 }
+  .opt.correct .ltr{ background:var(--green); color:#fff }
+  .opt.wrong{ border-color:var(--red); background:var(--red-bg); color:#94291c }
+  .opt.wrong .ltr{ background:var(--red); color:#fff }
+  .opt.dim{opacity:.55}
+  .fb{ display:none; margin-top:9px; font-size:13.5px; font-weight:600; align-items:center; gap:7px }
+  .fb.show{display:flex} .fb.ok{color:var(--green)} .fb.no{color:var(--red)}
+
+  .sa-input{ width:100%; min-height:74px; resize:vertical; font-family:var(--sans); font-size:14.5px;
+    border:1px solid var(--line2); border-radius:10px; padding:10px 12px; color:var(--ink); background:#fdfaf6; }
+  .sa-input:focus-visible{outline:2px solid var(--teal); outline-offset:1px; border-color:var(--teal)}
+  .sa-actions{margin-top:9px}
+  .reveal{ display:none; margin-top:10px; background:var(--teal-bg); border:1px solid #cfe6e3; border-radius:10px; padding:11px 13px; font-size:14px; }
+  .reveal.show{display:block; animation:pop .25s ease both}
+  .reveal .rt{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); font-weight:700; display:block; margin-bottom:4px}
+  @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+  .result{ display:none; text-align:center; background:#231a15; color:#f3e9dd; border-radius:12px; padding:20px; margin-top:6px; }
+  .result.show{display:block; animation:pop .3s ease both}
+  .result .big{font-size:34px; font-weight:800; color:var(--ember); line-height:1}
+  .result .big small{font-size:16px; color:#cbbcab; font-weight:700}
+  .result .msg{font-size:14px; color:#d8cabb; margin-top:8px}
+
+  /* ---------- TASK ---------- */
+  .task-grid{display:grid; gap:14px}
+  .task{ border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:#fffaf6 }
+  .task h3{ margin:0 0 7px; font-size:16px; display:flex; align-items:center; gap:9px }
+  .task h3 .ic{ width:28px;height:28px;border-radius:8px; display:grid; place-items:center; color:#fff; flex:none }
+  .task.sp h3 .ic{ background:var(--teal) } .task.wr h3 .ic{ background:var(--lava) }
+  .task p{margin:0 0 8px; font-size:15px}
+  .task ul{margin:0; padding-left:20px; font-size:14.5px; display:grid; gap:5px}
+  .write-area{ width:100%; min-height:120px; resize:vertical; font-family:var(--sans); font-size:14.5px;
+    border:1px solid var(--line2); border-radius:10px; padding:11px 12px; margin-top:8px; background:#fff; }
+  .write-area:focus-visible{outline:2px solid var(--lava); outline-offset:1px; border-color:var(--lava)}
+  .wc{font-size:12.5px; color:var(--muted); margin-top:6px}
+
+  footer{ text-align:center; color:var(--muted); font-size:12.5px; margin-top:26px; line-height:1.7; }
+  footer b{color:var(--ink)}
+
+  @media (max-width:520px){
+    section{padding:17px 15px 18px}
+    h2{font-size:19px}
+    .scorebar{top:52px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important; scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<!-- 1. HEADER -->
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker"><span class="spark"></span> English · Fase F · Explanation Text</div>
+    <h1>How Does a Volcano Erupt?</h1>
+    <p class="sub">Natural Phenomena — an interactive AR-supported reading lesson.</p>
+    <div class="hero-meta">
+      <span>Subject: <b>English — Grade XI</b></span>
+      <span>Teacher: <b>Stevanus Widuri Nursusanto, S.Pd.</b></span>
+      <span>School: <b>SMA Negeri 4 Sendawar</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="jump" aria-label="Lesson sections">
+  <div class="jump-in">
+    <a href="#ar">3D / AR</a>
+    <a href="#obj">Objectives</a>
+    <a href="#warm">Warm-up</a>
+    <a href="#read">Reading</a>
+    <a href="#vocab">Vocabulary</a>
+    <a href="#focus">Language Focus</a>
+    <a href="#eval">Evaluation</a>
+    <a href="#task">Speak &amp; Write</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- 2. AR / 3D -->
+  <section id="ar" aria-label="3D and AR volcano model">
+    <div class="eyebrow"><span class="no">01</span><span class="lab">Explore the Model</span></div>
+    <h2>Interactive 3D / AR Volcano</h2>
+    <p class="hint">Drag to rotate, zoom in, and tap the markers to explore the inside of a volcano. On a phone, tap <b>Open in Assemblr</b> to view it in real AR.</p>
+    <div class="ar-frame">
+      <iframe
+        src="https://viewer.assemblrworld.com/Embed/-SEGuPqAn4qoeeVWapFK"
+        title="3D/AR Volcano model"
+        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen"
+        allowfullscreen></iframe>
+    </div>
+    <div class="ar-actions">
+      <button class="btn" id="fsBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg>
+        Fullscreen
+      </button>
+      <a class="btn primary" href="https://asblr.com/4cOBMh" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        Open in Assemblr
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. LEARNING OBJECTIVES -->
+  <section id="obj">
+    <div class="eyebrow"><span class="no">02</span><span class="lab">Tujuan Pembelajaran</span></div>
+    <h2>Learning Objectives</h2>
+    <p class="hint">By the end of this lesson, students are able to:</p>
+    <ul class="obj">
+      <li><span class="tick">1</span><p>Identify the <b>generic structure</b> of an explanation text — general statement, sequenced explanation, and closing.</p></li>
+      <li><span class="tick">2</span><p>Explain <b>how a volcano erupts</b> in the correct order using cause&ndash;effect connectives.</p></li>
+      <li><span class="tick">3</span><p>Use key <b>vocabulary</b> about volcanic phenomena correctly in spoken and written sentences.</p></li>
+    </ul>
+  </section>
+
+  <!-- 4. WARM-UP -->
+  <section id="warm">
+    <div class="warmup">
+      <div class="eyebrow"><span class="no">03</span><span class="lab">Warm-up</span></div>
+      <h2 style="margin-top:2px">Before You Read</h2>
+      <p class="hint">Discuss these questions with a partner:</p>
+      <ol class="qs">
+        <li>Have you ever seen a volcano — in real life, in a photo, or in a video? What did it look like?</li>
+        <li>Why do you think a volcano suddenly erupts? Share your prediction before reading the text.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. READING -->
+  <section id="read">
+    <div class="eyebrow"><span class="no">04</span><span class="lab">Reading Text</span></div>
+    <h2>How Does a Volcano Erupt?</h2>
+
+    <div class="struct">
+      <span class="tag">General Statement</span>
+      <p>A volcano is an opening in the Earth&rsquo;s <span class="kw">crust</span> where hot melted rock, ash, and gas can escape. It is one of the most powerful natural phenomena on our planet. Although an eruption may look sudden, it actually happens through a clear series of steps.</p>
+    </div>
+
+    <div class="struct">
+      <span class="tag">Sequenced Explanation (cause &ndash; effect)</span>
+      <p>Deep under the ground, the Earth is extremely hot. This heat melts solid rock into a thick liquid called <span class="kw">magma</span>. <span class="kw">Because</span> magma is lighter than the rock around it, it slowly rises and collects in a space called the <span class="kw">magma chamber</span>. <span class="kw">As</span> more magma gathers, the <span class="kw">pressure</span> inside the chamber keeps increasing. When the pressure becomes too strong, the magma is pushed up through a narrow channel known as the main <span class="kw">vent</span>. Finally, the magma breaks through the <span class="kw">crater</span> at the top. <span class="kw">As a result</span>, it pours out as <span class="kw">lava</span> and flows down the slopes, while ash and gas shoot high into the sky. The eruption continues until most of the pressure is released.</p>
+    </div>
+
+    <div class="struct">
+      <span class="tag">Closing</span>
+      <p>After the pressure has gone, the eruption becomes weaker and the volcano grows quiet again. By understanding how this process works, scientists can warn people early and help them stay safe.</p>
+    </div>
+
+    <div class="meta-read">
+      <span>Level: <b>CEFR B1</b></span>
+      <span>Length: <b>~215 words</b></span>
+      <span>Type: <b>Explanation Text</b></span>
+    </div>
+  </section>
+
+  <!-- 6. VOCABULARY -->
+  <section id="vocab">
+    <div class="eyebrow"><span class="no">05</span><span class="lab">Vocabulary Box</span></div>
+    <h2>Key Words (10)</h2>
+    <div class="vocab-wrap">
+      <table class="vocab">
+        <thead><tr><th>Word</th><th>English definition</th><th>Bahasa Indonesia</th></tr></thead>
+        <tbody>
+          <tr><td>volcano</td><td>an opening in the Earth&rsquo;s crust that releases lava, ash, and gas</td><td class="id">gunung berapi</td></tr>
+          <tr><td>magma</td><td>hot melted rock located below the Earth&rsquo;s surface</td><td class="id">magma</td></tr>
+          <tr><td>lava</td><td>magma that has reached and flows on the surface</td><td class="id">lava</td></tr>
+          <tr><td>crust</td><td>the hard, outer layer of the Earth</td><td class="id">kerak bumi</td></tr>
+          <tr><td>magma chamber</td><td>an underground space where magma collects</td><td class="id">kantong magma</td></tr>
+          <tr><td>vent</td><td>the channel magma travels through to reach the surface</td><td class="id">saluran magma</td></tr>
+          <tr><td>crater</td><td>the bowl-shaped opening at the top of a volcano</td><td class="id">kawah</td></tr>
+          <tr><td>pressure</td><td>the force that builds up inside the volcano</td><td class="id">tekanan</td></tr>
+          <tr><td>erupt</td><td>to burst out suddenly and violently</td><td class="id">meletus</td></tr>
+          <tr><td>ash</td><td>fine grey powder thrown out during an eruption</td><td class="id">abu vulkanik</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. LANGUAGE FOCUS -->
+  <section id="focus" class="focus">
+    <div class="eyebrow"><span class="no">06</span><span class="lab">Language Focus</span></div>
+    <h2>Cause &amp; Effect Connectives</h2>
+    <ul>
+      <li><span class="cn">because</span> <span class="ex">&mdash; The magma rises <i>because</i> it is lighter than the solid rock.</span></li>
+      <li><span class="cn">due to</span> <span class="ex">&mdash; The eruption happened <i>due to</i> the high pressure inside the chamber.</span></li>
+      <li><span class="cn">as a result</span> <span class="ex">&mdash; Pressure built up; <i>as a result</i>, the magma burst out.</span></li>
+      <li><span class="cn">consequently</span> <span class="ex">&mdash; The vent was blocked; <i>consequently</i>, the pressure increased.</span></li>
+      <li><span class="cn">this causes</span> <span class="ex">&mdash; Gas expands quickly inside the magma. <i>This causes</i> a powerful explosion.</span></li>
+      <li><span class="cn">therefore</span> <span class="ex">&mdash; The pressure was released; <i>therefore</i>, the eruption slowly stopped.</span></li>
+    </ul>
+  </section>
+
+  <!-- 8. EVALUATION -->
+  <section id="eval">
+    <div class="eyebrow"><span class="no">07</span><span class="lab">Evaluation</span></div>
+    <h2>Check Your Understanding</h2>
+    <p class="hint">Part A is multiple choice with instant feedback. Part B is short answer — type your idea, then tap <b>Show Answer</b> to compare.</p>
+
+    <div class="scorebar">
+      <span class="lbl">Score</span>
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <span class="num"><span id="scoreNum">0</span><small id="ofN"> / 5 MC</small></span>
+    </div>
+
+    <h3 style="margin:4px 0 10px; font-size:14px; font-family:var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--magma)">Part A · Multiple Choice</h3>
+    <div id="mcq"></div>
+
+    <h3 style="margin:18px 0 10px; font-size:14px; font-family:var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--teal)">Part B · Short Answer</h3>
+    <div id="saq"></div>
+
+    <div class="result" id="result">
+      <div class="big" id="resBig">0<small>/5</small></div>
+      <div class="msg" id="resMsg"></div>
+    </div>
+  </section>
+
+  <!-- 9. SPEAKING & WRITING -->
+  <section id="task">
+    <div class="eyebrow"><span class="no">08</span><span class="lab">Produce</span></div>
+    <h2>Speaking &amp; Writing Task</h2>
+    <div class="task-grid">
+      <div class="task sp">
+        <h3><span class="ic">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg>
+        </span> Speaking</h3>
+        <p>In pairs, use the <b>3D / AR model</b> above to explain how a volcano erupts. Take turns and use at least <b>three</b> cause&ndash;effect connectives from the Language Focus box.</p>
+      </div>
+      <div class="task wr">
+        <h3><span class="ic">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+        </span> Writing</h3>
+        <p>Choose <b>another natural phenomenon</b> and write a short explanation text (3 paragraphs) using the same structure: <b>General Statement &rarr; Sequenced Explanation &rarr; Closing</b>. Ideas:</p>
+        <ul>
+          <li>How does rain form? (the water cycle)</li>
+          <li>How does an earthquake happen?</li>
+          <li>How does a rainbow appear?</li>
+        </ul>
+        <textarea class="write-area" id="writeArea" placeholder="Start writing your explanation text here…&#10;&#10;General Statement: …&#10;Sequenced Explanation: …&#10;Closing: …"></textarea>
+        <div class="wc" id="wc">0 words</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>How Does a Volcano Erupt?</b> · Explanation Text — Natural Phenomena<br/>
+    English Grade XI (Fase F) · Designed by <b>Stevanus Widuri Nursusanto, S.Pd.</b> · SMA Negeri 4 Sendawar
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- FULLSCREEN ---------- */
+  var fsBtn=document.getElementById('fsBtn');
+  if(fsBtn){ fsBtn.addEventListener('click',function(){
+    var f=document.querySelector('.ar-frame iframe');
+    if(f.requestFullscreen) f.requestFullscreen();
+    else if(f.webkitRequestFullscreen) f.webkitRequestFullscreen();
+  });}
+
+  /* ---------- DATA ---------- */
+  var MC=[
+    {q:"What is the main purpose of an explanation text?",
+     o:["To entertain the reader with a story","To explain how or why something happens",
+        "To persuade people to share an opinion","To describe one specific place","To give cooking instructions"], a:1},
+    {q:"Where does magma collect before an eruption?",
+     o:["In the crater","In the main vent","In the magma chamber","On the slopes","In the ash cloud"], a:2},
+    {q:"What is magma called once it reaches the surface?",
+     o:["Ash","Crust","Pressure","Lava","Gas"], a:3},
+    {q:"Which is the correct generic structure of an explanation text?",
+     o:["Orientation – Complication – Resolution","Identification – Description",
+        "General Statement – Sequenced Explanation – Closing","Thesis – Arguments – Reiteration","Goal – Materials – Steps"], a:2},
+    {q:"\u201CThe vent was blocked; ___ , the pressure increased.\u201D Choose the best connective.",
+     o:["however","consequently","although","for example","meanwhile"], a:1}
+  ];
+  var SA=[
+    {q:"In your own words, why does pressure build up inside a volcano?",
+     a:"Because magma keeps rising and collecting in the magma chamber, the pressure increases until it becomes strong enough to push the magma out."},
+    {q:"List three things that come out of a volcano during an eruption.",
+     a:"Lava, ash, and gas."},
+    {q:"Which tense is mostly used in explanation texts, and why?",
+     a:"The simple present tense, because the text explains a general process that is always true."}
+  ];
+  var LETTERS=['A','B','C','D','E'];
+  var TOTAL=MC.length, score=0, answered=0;
+
+  var mcqEl=document.getElementById('mcq');
+  var saqEl=document.getElementById('saq');
+  var scoreNum=document.getElementById('scoreNum');
+  var ofN=document.getElementById('ofN');
+  var fill=document.getElementById('fill');
+  var resultEl=document.getElementById('result');
+  var resBig=document.getElementById('resBig');
+  var resMsg=document.getElementById('resMsg');
+
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  /* ---------- RENDER MULTIPLE CHOICE ---------- */
+  MC.forEach(function(item,qi){
+    var pairs=item.o.map(function(text,idx){return {text:text,correct:idx===item.a};});
+    pairs=shuffle(pairs);
+    var card=document.createElement('div'); card.className='q';
+    var head=document.createElement('div'); head.className='qh';
+    head.innerHTML='<span class="tagq">'+(qi+1)+'</span><span class="stem">'+item.q+'</span>';
+    card.appendChild(head);
+    var ow=document.createElement('div'); ow.className='opts';
+    pairs.forEach(function(p,oi){
+      var b=document.createElement('button'); b.type='button'; b.className='opt';
+      b.dataset.correct=p.correct?'1':'0';
+      b.innerHTML='<span class="ltr">'+LETTERS[oi]+'</span><span>'+p.text+'</span>';
+      b.addEventListener('click',function(){ pick(card,ow,b); });
+      ow.appendChild(b);
+    });
+    card.appendChild(ow);
+    var fb=document.createElement('div'); fb.className='fb';
+    card.appendChild(fb);
+    mcqEl.appendChild(card);
+  });
+
+  function pick(card,ow,btn){
+    if(card.dataset.done) return;
+    card.dataset.done='1'; answered++;
+    var buttons=[].slice.call(ow.querySelectorAll('.opt'));
+    buttons.forEach(function(b){ b.disabled=true; if(b!==btn) b.classList.add('dim'); });
+    var fb=card.querySelector('.fb');
+    if(btn.dataset.correct==='1'){
+      btn.classList.remove('dim'); btn.classList.add('correct'); score++;
+      fb.className='fb show ok'; fb.innerHTML='&#10003; Correct! Well done.';
+    }else{
+      btn.classList.remove('dim'); btn.classList.add('wrong');
+      buttons.forEach(function(b){ if(b.dataset.correct==='1'){ b.classList.remove('dim'); b.classList.add('correct'); } });
+      fb.className='fb show no'; fb.innerHTML='&#10007; Not quite — the green option is correct.';
+    }
+    update();
+    if(answered===TOTAL) finish();
+  }
+
+  function update(){
+    scoreNum.textContent=String(score);
+    ofN.textContent=' / '+TOTAL+' MC';
+    fill.style.width=(score/TOTAL*100)+'%';
+  }
+  function finish(){
+    resBig.innerHTML=score+'<small>/'+TOTAL+'</small>';
+    var pct=score/TOTAL, m;
+    if(pct===1) m='Perfect! \uD83C\uDF0B You really understand the process.';
+    else if(pct>=0.8) m='Great job! Your comprehension is strong.';
+    else if(pct>=0.6) m='Good effort — review the Reading and try again.';
+    else m='Keep going! Re-read the text and explore the AR model, then retry.';
+    resMsg.textContent=m;
+    resultEl.classList.add('show');
+  }
+
+  /* ---------- RENDER SHORT ANSWER ---------- */
+  SA.forEach(function(item,qi){
+    var card=document.createElement('div'); card.className='q';
+    var head=document.createElement('div'); head.className='qh';
+    head.innerHTML='<span class="tagq sa">SA'+(qi+1)+'</span><span class="stem">'+item.q+'</span>';
+    card.appendChild(head);
+    var ta=document.createElement('textarea'); ta.className='sa-input'; ta.placeholder='Type your answer…';
+    card.appendChild(ta);
+    var act=document.createElement('div'); act.className='sa-actions';
+    var btn=document.createElement('button'); btn.type='button'; btn.className='btn';
+    btn.innerHTML='Show Answer';
+    act.appendChild(btn); card.appendChild(act);
+    var rev=document.createElement('div'); rev.className='reveal';
+    rev.innerHTML='<span class="rt">Suggested answer</span>'+item.a;
+    card.appendChild(rev);
+    btn.addEventListener('click',function(){
+      var open=rev.classList.toggle('show');
+      btn.innerHTML=open?'Hide Answer':'Show Answer';
+    });
+    saqEl.appendChild(card);
+  });
+
+  /* ---------- WORD COUNTER ---------- */
+  var wa=document.getElementById('writeArea'), wc=document.getElementById('wc');
+  if(wa){ wa.addEventListener('input',function(){
+    var w=wa.value.trim()?wa.value.trim().split(/\s+/).length:0;
+    wc.textContent=w+(w===1?' word':' words');
+  });}
+
+  update();
+})();
+</script>
+</body>
+</html>
